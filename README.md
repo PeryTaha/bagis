@@ -36,6 +36,27 @@ A blockchain-based crowdfunding platform for medical campaigns built on Stellar 
 - ⚡ Instant blockchain transactions
 - 🔒 Secure payment signing
 
+## 🚀 Deployed Contract (Testnet)
+
+| | |
+|---|---|
+| **Contract ID** | `CA7HRTZY67OMLFFSVOCBNWCII5NJHCYDTZHVTML7IDRTS7WJU2R2E7QJ` |
+| **Network** | Stellar Testnet |
+| **Admin** | `GCCNRLJMQM6KVLMCHLLLOCTD3OYTQNUSYA7IIIH27PIEVYYZZMANSJKU` |
+| **Explorer** | [View on Stellar Expert](https://stellar.expert/explorer/testnet/contract/CA7HRTZY67OMLFFSVOCBNWCII5NJHCYDTZHVTML7IDRTS7WJU2R2E7QJ) |
+| **Deployed** | April 2026 |
+
+> The contract is live on Stellar Testnet. You can interact with it directly using the Stellar CLI or via the frontend.
+
+```bash
+# Query campaign count
+stellar contract invoke \
+  --id CA7HRTZY67OMLFFSVOCBNWCII5NJHCYDTZHVTML7IDRTS7WJU2R2E7QJ \
+  --network testnet \
+  --source <your-key> \
+  -- get_campaign_count
+```
+
 ## 🏗️ Architecture
 
 ```

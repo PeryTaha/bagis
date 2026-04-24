@@ -45,7 +45,8 @@ impl StellarCareContract {
     pub fn initialize(env: Env, admin: Address) {
         // Ensure not already initialized
         if env.storage().instance().has(&DataKey::Admin) {
-            panic!("Already initialized");
+            env.events().publish((symbol_short!("err"),), "already_init");
+            return;
         }
         
         // Set admin
@@ -70,7 +71,7 @@ impl StellarCareContract {
         
         // Validate inputs
         if target_amount <= 0 {
-            panic!("Target amount must be positive");
+            return 0;
         }
         
         // Get and increment campaign count
@@ -116,17 +117,18 @@ impl StellarCareContract {
         
         // Validate amount
         if amount <= 0 {
-            panic!("Donation amount must be positive");
+            return;
         }
         
         // Get campaign
-        let mut campaign: Campaign = env.storage().instance()
-            .get(&DataKey::Campaign(campaign_id))
-            .expect("Campaign not found");
+        let mut campaign: Campaign = match env.storage().instance().get(&DataKey::Campaign(campaign_id)) {
+            Some(c) => c,
+            None => return,
+        };
         
         // Check if campaign is active
         if campaign.status != CampaignStatus::Active {
-            panic!("Campaign is not active");
+            return;
         }
         
         // Update raised amount
@@ -190,9 +192,10 @@ impl StellarCareContract {
         new_status: CampaignStatus,
     ) {
         // Get campaign
-        let mut campaign: Campaign = env.storage().instance()
-            .get(&DataKey::Campaign(campaign_id))
-            .expect("Campaign not found");
+        let mut campaign: Campaign = match env.storage().instance().get(&DataKey::Campaign(campaign_id)) {
+            Some(c) => c,
+            None => return,
+        };
         
         // Require owner authorization
         campaign.owner.require_auth();
