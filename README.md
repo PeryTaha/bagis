@@ -37,6 +37,9 @@ A blockchain-based crowdfunding platform for medical campaigns built on Stellar 
 - 🔒 Secure payment signing
 
 ## 🚀 Deployed Contract (Testnet)
+https://stellar.expert/explorer/testnet/tx/d79a2351d28db32e782a90d687095b62099e2 
+08c95c9ab7dacb6e1230dc06c83
+<img width="1880" height="810" alt="image" src="https://github.com/user-attachments/assets/daeea4bd-5129-4e09-bf46-2669d8f266bc" />
 
 | | |
 |---|---|
